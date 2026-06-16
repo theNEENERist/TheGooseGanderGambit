@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cqow47bch5ocs"]
+
+[ext_resource type="Script" uid="uid://cljo0h54ukqrs" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://2yrb2emwc8lc" path="res://bird-poo.tscn" id="3_h2yge"]
+
+[node name="Main" type="Node" unique_id=136326343]
+script = ExtResource("1_0xm2m")
+
+[node name="Player" parent="." unique_id=807348762 instance=ExtResource("1_ig7tw")]
+
+[node name="StartPosition" type="Marker2D" parent="." unique_id=1387101365]
+position = Vector2(617, 597)
+
+[node name="BirdPoo" parent="." unique_id=1858638134 instance=ExtResource("3_h2yge")]
+
+[node name="PooTimer" type="Timer" parent="." unique_id=322967879]
+wait_time = 3.0
+
+[node name="PooPosition" type="Marker2D" parent="." unique_id=243177981]
+position = Vector2(500, 0)
+
+[connection signal="timeout" from="PooTimer" to="." method="_on_poo_timer_timeout"]

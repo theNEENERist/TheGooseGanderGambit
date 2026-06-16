@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://ckudr8chj1kgo"]
+
+[ext_resource type="Texture2D" uid="uid://b1swb48iyc3po" path="res://images/person/sprite_0.png" id="1_1jxqw"]
+[ext_resource type="Script" uid="uid://cjvqm1qwpcrio" path="res://player.gd" id="1_dw050"]
+[ext_resource type="Texture2D" uid="uid://bgxuupkr8ym5g" path="res://images/person/sprite_1.png" id="2_dw050"]
+[ext_resource type="Texture2D" uid="uid://btggifbwvbv1m" path="res://images/person/sprite_2.png" id="3_b26j0"]
+[ext_resource type="Texture2D" uid="uid://i772hkde7vem" path="res://images/person/sprite_3.png" id="4_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://betebfsip8rqi" path="res://images/person/sprite_4.png" id="5_nvl01"]
+[ext_resource type="Texture2D" uid="uid://bq8nbxt84chy6" path="res://images/person/sprite_5.png" id="6_ivps1"]
+[ext_resource type="Texture2D" uid="uid://bae7rk1aq4eet" path="res://images/person/sprite_6.png" id="7_urp6f"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bwjto"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1jxqw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_dw050")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_b26j0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_n7ghd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_nvl01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ivps1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_urp6f")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_606se"]
+size = Vector2(53, 100)
+
+[node name="Player" type="Area2D" unique_id=807348762]
+script = ExtResource("1_dw050")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1163256147]
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_bwjto")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=444330749]
+position = Vector2(-0.5, -6)
+shape = SubResource("RectangleShape2D_606se")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

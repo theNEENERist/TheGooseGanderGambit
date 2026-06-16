@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://2yrb2emwc8lc"]
+
+[ext_resource type="Script" uid="uid://boy1inpn6j4mf" path="res://bird_poo.gd" id="1_hhmb2"]
+[ext_resource type="Texture2D" uid="uid://bg5turwwvjbm1" path="res://images/bird-poo/sprite_0.png" id="2_hhmb2"]
+[ext_resource type="Texture2D" uid="uid://cf8isrn7g8dl6" path="res://images/bird-poo/sprite_1.png" id="3_edk6n"]
+[ext_resource type="Texture2D" uid="uid://bbmqg7tmsdd2x" path="res://images/bird-poo/sprite_2.png" id="4_1j02c"]
+[ext_resource type="Texture2D" uid="uid://brm7e64unvyac" path="res://images/bird-poo/sprite_3.png" id="5_7klcr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bwjto"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_hhmb2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_edk6n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_1j02c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7klcr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_606se"]
+size = Vector2(53, 100)
+
+[node name="BirdPoo" type="Area2D" unique_id=807348762]
+script = ExtResource("1_hhmb2")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1163256147]
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_bwjto")
+frame_progress = 0.45133698
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=444330749]
+position = Vector2(-0.5, -6)
+shape = SubResource("RectangleShape2D_606se")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
